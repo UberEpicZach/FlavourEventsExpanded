@@ -1111,3 +1111,15 @@ on_yearly_pulse_5 = {
 		country_event = { id = FEE_Mughals_Events.28 }
 	}
 }
+
+on_annexed = {
+	if = {
+		limit = {
+			tag = BUR
+			has_country_flag = fee_belgian_revolution_is_belgium
+		}
+		clr_country_flag = fee_belgian_revolution_is_belgium
+		restore_country_name = yes
+		restore_country_color = yes
+	}
+}

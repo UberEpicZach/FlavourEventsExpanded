@@ -1,0 +1,2395 @@
+namespace = disaster_fee_belgian_revolution
+
+# Belgian Revolution
+country_event = {
+	id = disaster_fee_belgian_revolution.1
+	title = disaster_fee_belgian_revolution.1.T
+	desc = disaster_fee_belgian_revolution.1.D
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = fee_belgian_revolution_happened
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_1
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_2
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_3
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_4
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_5
+			}
+			every_owned_province = {
+				limit = {
+					has_province_flag = fee_belgian_revolution_rebel_spawn
+				}
+				clr_province_flag = fee_belgian_revolution_rebel_spawn
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.1.OPT1
+
+		add_stability = -2
+		set_country_flag = had_fee_belgian_revolution
+		if = {
+			limit = {
+				has_saved_event_target = target_province_1
+			}
+			event_target:target_province_1 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_2
+			}
+			event_target:target_province_2 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_3
+			}
+			event_target:target_province_3 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_4
+			}
+			event_target:target_province_4 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_5
+			}
+			event_target:target_province_5 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+				}
+				add_province_modifier = {
+					name = fee_belgian_revolution_province
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+# Disaster ended, pick correct event
+country_event = {
+	id = disaster_fee_belgian_revolution.2
+	title = disaster_fee_belgian_revolution.2.T
+	desc = disaster_fee_belgian_revolution.2.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = fee_belgian_revolution_province
+				}
+				remove_province_modifier = fee_belgian_revolution_province
+			}
+			if = {
+				limit = {
+					exists = BUR
+					BUR = {
+						is_subject = no
+						is_at_war = no
+						has_country_flag = fee_belgian_revolution_is_belgium
+					}
+				}
+				country_event = { id = disaster_fee_belgian_revolution.3 }
+			}
+			else = {
+				country_event = { id = disaster_fee_belgian_revolution.4 }
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.2.OPT1
+
+		ai_chance = { factor = 100 }
+	}
+}
+
+# End of the Revolution
+country_event = {
+	id = disaster_fee_belgian_revolution.3
+	title = disaster_fee_belgian_revolution.3.T
+	desc = disaster_fee_belgian_revolution.3.D
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.3.OPT1
+
+		add_opinion = {
+			who = BUR
+			modifier = fee_belgian_revolution_rightful_belgian_soil
+		}
+	}
+}
+
+# Victory over the Belgian Revolution
+country_event = {
+	id = disaster_fee_belgian_revolution.4
+	title = disaster_fee_belgian_revolution.4.T
+	desc = disaster_fee_belgian_revolution.4.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.4.OPT1
+
+		add_stability_or_adm_power = yes
+		add_legitimacy_equivalent = { amount = 10 republican_tradition = 5 }
+	}
+}
+
+# Resistance in [target_province.GetName]
+country_event = {
+	id = disaster_fee_belgian_revolution.5
+	title = disaster_fee_belgian_revolution.5.T
+	desc = disaster_fee_belgian_revolution.5.D
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	goto = target_province
+
+	trigger = {
+		any_owned_province = {
+			is_capital = no
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					is_capital = no
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+				}
+				save_event_target_as = target_province
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.5.OPT1
+
+		event_target:target_province = {
+			spawn_rebels = {
+				type = nationalist_rebels
+				size = 3
+				friend = BUR
+				separatists_target = BUR
+			}
+		}
+	}
+}
+
+# Revolt in [target_province.GetName]
+country_event = {
+	id = disaster_fee_belgian_revolution.6
+	title = disaster_fee_belgian_revolution.6.T
+	desc = disaster_fee_belgian_revolution.6.D
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	goto = target_province
+
+	trigger = {
+		any_owned_province = {
+			is_capital = no
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+			NOT = { controlled_by = REB }
+			NOT = { has_province_flag = fee_belgian_revolt }
+			NOT = { has_province_flag = fee_belgian_no_revolt }
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					is_capital = no
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { controlled_by = REB }
+					NOT = { has_province_flag = fee_belgian_revolt }
+					NOT = { has_province_flag = fee_belgian_no_revolt }
+				}
+				save_event_target_as = target_province
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.6.OPT1
+
+		ai_chance = { factor = 100 }
+
+		event_target:target_province = {
+			set_province_flag = fee_belgian_revolt
+			spawn_rebels = {
+				type = nationalist_rebels
+				size = 3
+				friend = BUR
+				separatists_target = BUR
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.6.OPT2
+
+		ai_chance = { factor = 0 }
+
+		event_target:target_province = {
+			set_province_flag = fee_belgian_no_revolt
+			add_local_autonomy = 100
+		}
+	}
+}
+
+# Clerical Opposition
+country_event = {
+	id = disaster_fee_belgian_revolution.7
+	title = disaster_fee_belgian_revolution.7.T
+	desc = disaster_fee_belgian_revolution.7.D
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+
+	goto = 92
+
+	trigger = {
+		owns = 92
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.7.OPT1
+
+		add_dip_power = -75
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 5
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.7.OPT2
+
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = -10
+			}
+		}
+		else = {
+			add_adm_power = -50
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.7.OPT3
+
+		trigger = {
+			is_expanded_mod_active = { mod = great_monuments }
+			92 = {
+				has_great_project = {
+					type = gme_old_leuven_university
+					tier = 1
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			change_estate_land_share = { estate = estate_church share = -3 }
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = -30
+			}
+			add_estate_influence_modifier = {
+				estate = estate_church
+				influence = -15
+				duration = 3650
+				desc = EST_VAL_FEE_BELGIAN_REVOLUTION_UNIVERSITY_LEVEL_REDUCED
+			}
+		}
+		else = {
+			add_adm_power = -25
+		}
+		add_years_of_income = 0.25
+		92 = {
+			add_great_project_tier = {
+				type = gme_old_leuven_university
+				tier = -1
+			}
+		}
+	}
+}
+
+# Clergy Arms the Rebels!
+country_event = {
+	id = disaster_fee_belgian_revolution.8
+	title = disaster_fee_belgian_revolution.8.T
+	desc = disaster_fee_belgian_revolution.8.D
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		owns = 92
+		has_estate = estate_church
+		NOT = {
+			estate_loyalty = {
+				estate = estate_church
+				loyalty = 30
+			}
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					is_capital = no
+					NOT = { province_id = 92 }
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+				}
+				save_event_target_as = target_province_1
+			}
+			if = {
+				limit = {
+					has_saved_event_target = target_province_1
+				}
+				random_owned_province = {
+					limit = {
+						is_capital = no
+						NOT = { province_id = 92 }
+						OR = {
+							area = flanders_area
+							area = north_brabant_area
+							area = brabant_area
+							area = wallonia_area
+						}
+						NOT = { province_id = event_target:target_province_1 }
+					}
+					save_event_target_as = target_province_2
+				}
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.8.OPT1
+
+		92 = {
+			spawn_rebels = {
+				type = nationalist_rebels
+				size = 3
+				friend = BUR
+				separatists_target = BUR
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_1
+			}
+			event_target:target_province_1 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 2
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_2
+			}
+			event_target:target_province_2 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 2
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+	}
+}
+
+# Regionalist Tensions
+country_event = {
+	id = disaster_fee_belgian_revolution.9
+	title = disaster_fee_belgian_revolution.9.T
+	desc = disaster_fee_belgian_revolution.9.D
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = had_fee_belgian_revolution
+		had_country_flag = { flag = had_fee_belgian_revolution days = 180 }
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.9.OPT1
+
+		add_stability_or_adm_power = yes
+		if = {
+			limit = {
+				any_owned_province = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+					}
+					NOT = { culture = flemish }
+				}
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+					}
+					NOT = { culture = flemish }
+				}
+				change_culture = flemish
+			}
+		}
+		if = {
+			limit = {
+				any_owned_province = {
+					area = wallonia_area
+					NOT = { culture = flemish }
+				}
+			}
+			every_owned_province = {
+				limit = {
+					area = wallonia_area
+					NOT = { culture = wallonian }
+				}
+				change_culture = wallonian
+			}
+		}
+		flanders_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = 30
+		}
+		north_brabant_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = 30
+		}
+		brabant_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = 30
+		}
+		wallonia_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = 30
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_flag = fee_belgian_revolt
+				}
+				clr_province_flag = fee_belgian_revolt
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.9.OPT2
+
+		add_stability = -2
+		add_disaster_modifier = {
+			name = fee_belgian_revolt_standarized_language_enforced
+			duration = -1
+			disaster = fee_belgian_revolution
+		}
+		every_owned_province = {
+			limit = {
+				has_province_modifier = recent_uprising
+			}
+			remove_province_modifier = recent_uprising
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_flag = fee_belgian_no_revolt
+				}
+				clr_province_flag = fee_belgian_no_revolt
+			}
+		}
+	}
+}
+
+# A Night at the Opera
+country_event = {
+	id = disaster_fee_belgian_revolution.10
+	title = disaster_fee_belgian_revolution.10.T
+	desc = disaster_fee_belgian_revolution.10.D
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = had_fee_belgian_revolution
+		had_country_flag = { flag = had_fee_belgian_revolution days = 180 }
+		owns = 92
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_1
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_2
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = flanders_area
+						area = north_brabant_area
+						area = brabant_area
+						area = wallonia_area
+					}
+					NOT = { has_province_flag = fee_belgian_revolution_rebel_spawn }
+				}
+				set_province_flag = fee_belgian_revolution_rebel_spawn
+				save_event_target_as = target_province_3
+			}
+			every_owned_province = {
+				limit = {
+					has_province_flag = fee_belgian_revolution_rebel_spawn
+				}
+				clr_province_flag = fee_belgian_revolution_rebel_spawn
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.10.OPT1
+
+		92 = {
+			spawn_rebels = {
+				type = nationalist_rebels
+				size = 3
+				friend = BUR
+				separatists_target = BUR
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_1
+			}
+			event_target:target_province_1 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_2
+			}
+			event_target:target_province_2 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_saved_event_target = target_province_3
+			}
+			event_target:target_province_3 = {
+				spawn_rebels = {
+					type = nationalist_rebels
+					size = 3
+					friend = BUR
+					separatists_target = BUR
+				}
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						has_province_flag = fee_belgian_revolt
+						has_province_flag = fee_belgian_no_revolt
+					}
+				}
+				clr_province_flag = fee_belgian_revolt
+				clr_province_flag = fee_belgian_no_revolt
+			}
+		}
+	}
+}
+
+# Belgium Declares Independence!
+country_event = {
+	id = disaster_fee_belgian_revolution.11
+	title = disaster_fee_belgian_revolution.11.T
+	desc = disaster_fee_belgian_revolution.11.D
+	picture = BATTLE_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			NOT = { exists = BUR }
+			overlord_of = BUR
+		}
+		num_of_owned_provinces_with = {
+			value = 6
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+			OR = {
+				controlled_by = REB
+				local_autonomy = 100
+			}
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { exists = BUR }
+				}
+				every_province = {
+					limit = {
+						is_core = BUR
+					}
+					remove_core = BUR
+				}
+				flanders_area = {
+					limit = {
+						NOT = { is_capital_of = ROOT }
+					}
+					add_core = BUR
+				}
+				north_brabant_area = {
+					limit = {
+						NOT = { is_capital_of = ROOT }
+					}
+					add_core = BUR
+				}
+				brabant_area = {
+					limit = {
+						NOT = { is_capital_of = ROOT }
+					}
+					add_core = BUR
+				}
+				wallonia_area = {
+					limit = {
+						NOT = { is_capital_of = ROOT }
+						OR = {
+							NOT = { province_id = 94 }
+							NOT = { owned_by = ROOT }
+						}
+					}
+					add_core = BUR
+				}
+				release = BUR
+			}
+			else = {
+				flanders_area = {
+					limit = {
+						owned_by = ROOT
+						is_capital = no
+					}
+					add_core = BUR
+					cede_province = BUR
+				}
+				north_brabant_area = {
+					limit = {
+						owned_by = ROOT
+						is_capital = no
+					}
+					add_core = BUR
+					cede_province = BUR
+				}
+				brabant_area = {
+					limit = {
+						owned_by = ROOT
+						is_capital = no
+					}
+					add_core = BUR
+					cede_province = BUR
+				}
+				wallonia_area = {
+					limit = {
+						owned_by = ROOT
+						is_capital = no
+						NOT = { province_id = 94 }
+					}
+					add_core = BUR
+					cede_province = BUR
+				}
+			}
+			BUR = {
+				set_country_flag = fee_belgian_revolution_is_belgium
+				override_country_name = FEE_BUR_BEL
+				change_country_color = { color = { 244 184 12 } }
+				disband_rebels = yes
+				every_owned_province = {
+					add_local_autonomy = -100
+					if = {
+						limit = {
+							has_revolution_in_province = no
+						}
+						set_revolution_in_province = yes
+					}
+				}
+				add_treasury = 500
+				if = {
+					limit = {
+						primary_culture = noculture
+					}
+					change_primary_culture = flemish
+				}
+				if = {
+					limit = {
+						religion = noreligion
+					}
+					change_religion = ROOT
+				}
+				if = {
+					limit = {
+						NOT = { primary_culture = flemish }
+					}
+					add_accepted_culture = flemish
+				}
+				if = {
+					limit = {
+						NOT = { primary_culture = wallonian }
+					}
+					add_accepted_culture = wallonian
+				}
+				change_government = monarchy
+				adopt_reform_progress = ROOT
+				add_government_reform = revolutionary_empire_reform
+				if = {
+					limit = {
+						dominant_religion = catholic
+					}
+					add_government_reform = restoration_of_clergy_reform
+				}
+				else = {
+					add_government_reform = secularization_of_the_state_reform
+				}
+				add_government_reform = feuillant_reform
+				add_government_reform = enlightened_monarchy_reform
+			}
+			if = {
+				limit = {
+					valid_for_personal_unions_trigger = yes
+				}
+				create_union = BUR
+			}
+			else = {
+				vassalize = BUR
+			}
+			save_global_event_target_as = fee_belgian_revolution_overlord
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.11.OPT1
+
+		BUR = {
+			hidden_effect = {
+				disband_rebels = yes
+				if = {
+					limit = {
+						is_at_war = yes
+					}
+					every_war_enemy_country = {
+						white_peace = PREV
+					}
+				}
+				every_owned_province = {
+					limit = {
+						has_revolution_in_province = no
+					}
+					set_revolution_in_province = yes
+				}
+				if = {
+					limit = {
+						NOT = { has_reform = revolutionary_empire_reform }
+					}
+					add_government_reform = revolutionary_empire_reform
+				}
+				country_event = { id = disaster_fee_belgian_revolution.12 days = 3 }
+			}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_independence_war
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.11.OPT2
+
+		trigger = {
+			ai = no
+		}
+
+		BUR = {
+			hidden_effect = {
+				disband_rebels = yes
+				if = {
+					limit = {
+						is_at_war = yes
+					}
+					every_war_enemy_country = {
+						white_peace = PREV
+					}
+				}
+				every_owned_province = {
+					limit = {
+						has_revolution_in_province = no
+					}
+					set_revolution_in_province = yes
+				}
+				if = {
+					limit = {
+						NOT = { has_reform = revolutionary_empire_reform }
+					}
+					add_government_reform = revolutionary_empire_reform
+				}
+				country_event = { id = disaster_fee_belgian_revolution.12 days = 3 }
+			}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_independence_war
+			}
+		}
+		switch_tag = BUR
+	}
+}
+
+# Belgian Mobilization
+country_event = {
+	id = disaster_fee_belgian_revolution.12
+	title = disaster_fee_belgian_revolution.12.T
+	desc = disaster_fee_belgian_revolution.12.D
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.12.OPT1
+
+		disband_rebels = yes
+		add_treasury = 2000
+		add_manpower = 60
+		add_stability = 3
+		add_country_modifier = {
+			name = fee_belgian_revolt_belgian_independence_fighters
+			duration = 3650
+		}
+		capital_scope = {
+			build_to_forcelimit = {
+				infantry = 0.5
+				cavalry = 0.1
+				artillery = 0.4
+			}
+		}
+		country_event = { id = disaster_fee_belgian_revolution.17 days = 30 random = 60 }
+		if = {
+			limit = {
+				FROM = {
+					NOT = { tag = GBR }
+					NOT = { tag = ENG }
+				}
+				exists = GBR
+				GBR = {
+					NOT = { alliance_with = ROOT }
+					NOT = { alliance_with = FROM }
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = FROM
+						}
+					}
+					OR = {
+						AND = {
+							OR = {
+								has_dlc = "Rights of Man"
+								has_dlc = "Emperor"
+							}
+							is_great_power = yes
+						}
+						AND = {
+							NOT = { has_dlc = "Rights of Man" }
+							NOT = { has_dlc = "Emperor" }
+							is_subject = no
+							total_development = 1000
+						}
+					}
+				}
+			}
+			GBR = {
+				country_event = { id = disaster_fee_belgian_revolution.13 }
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					NOT = { tag = GBR }
+					NOT = { tag = ENG }
+				}
+				exists = ENG
+				ENG = {
+					NOT = { alliance_with = ROOT }
+					NOT = { alliance_with = FROM }
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = FROM
+						}
+					}
+					OR = {
+						AND = {
+							OR = {
+								has_dlc = "Rights of Man"
+								has_dlc = "Emperor"
+							}
+							is_great_power = yes
+						}
+						AND = {
+							NOT = { has_dlc = "Rights of Man" }
+							NOT = { has_dlc = "Emperor" }
+							is_subject = no
+							total_development = 1000
+						}
+					}
+				}
+			}
+			ENG = {
+				country_event = { id = disaster_fee_belgian_revolution.13 }
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					NOT = { tag = FRA }
+				}
+				exists = FRA
+				FRA = {
+					NOT = { alliance_with = ROOT }
+					NOT = { alliance_with = FROM }
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = FROM
+						}
+					}
+					OR = {
+						AND = {
+							OR = {
+								has_dlc = "Rights of Man"
+								has_dlc = "Emperor"
+							}
+							is_great_power = yes
+						}
+						AND = {
+							NOT = { has_dlc = "Rights of Man" }
+							NOT = { has_dlc = "Emperor" }
+							is_subject = no
+							total_development = 1000
+						}
+					}
+				}
+			}
+			FRA = {
+				country_event = { id = disaster_fee_belgian_revolution.14 }
+			}
+		}
+		if = {
+			limit = {
+				any_country = {
+					NOT = { tag = GBR }
+					NOT = { tag = ENG }
+					NOT = { tag = FRA }
+					OR = {
+						AND = {
+							is_neighbor_of = ROOT
+							OR = {
+								AND = {
+									OR = {
+										has_dlc = "Rights of Man"
+										has_dlc = "Emperor"
+									}
+									is_great_power = yes
+								}
+								AND = {
+									NOT = { has_dlc = "Rights of Man" }
+									NOT = { has_dlc = "Emperor" }
+									is_subject = no
+									total_development = 1000
+								}
+							}
+						}
+						is_rival = FROM
+						is_enemy = FROM
+					}
+					NOT = { alliance_with = ROOT }
+					NOT = { alliance_with = FROM }
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = FROM
+						}
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = GBR }
+					NOT = { tag = ENG }
+					NOT = { tag = FRA }
+					OR = {
+						AND = {
+							is_neighbor_of = ROOT
+							OR = {
+								AND = {
+									OR = {
+										has_dlc = "Rights of Man"
+										has_dlc = "Emperor"
+									}
+									is_great_power = yes
+								}
+								AND = {
+									NOT = { has_dlc = "Rights of Man" }
+									NOT = { has_dlc = "Emperor" }
+									is_subject = no
+									total_development = 1000
+								}
+							}
+						}
+						is_rival = FROM
+						is_enemy = FROM
+					}
+					NOT = { alliance_with = ROOT }
+					NOT = { alliance_with = FROM }
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							participants = THIS
+							participants = FROM
+						}
+					}
+				}
+				country_event = { id = disaster_fee_belgian_revolution.15 }
+			}
+		}
+	}
+}
+
+# Belgium Seeks Independence (British Version)
+country_event = {
+	id = disaster_fee_belgian_revolution.13
+	title = disaster_fee_belgian_revolution.13.T
+	desc = disaster_fee_belgian_revolution.13.D
+	picture = DIPLOMACY_eventPicture
+
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = BUR
+			tag = event_target:fee_belgian_revolution_overlord
+		}
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.13.OPT1
+
+		ai_chance = { factor = 10 }
+
+		add_mil_power = 100
+		join_all_offensive_wars_of = BUR
+		create_guarantee = BUR
+		add_country_modifier = {
+			name = fee_belgian_revolution_guaranteed_belgian_independence
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.13.OPT2
+
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 0.01
+				OR = {
+					is_rival = event_target:fee_belgian_revolution_overlord
+					is_enemy = event_target:fee_belgian_revolution_overlord
+				}
+			}
+		}
+
+		hidden_effect = {
+			event_target:fee_belgian_revolution_overlord = {
+				if = {
+					limit = {
+						any_war_enemy_country = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+						}
+					}
+					every_war_enemy_country = {
+						limit = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+							NOT = { war_with = ROOT }
+						}
+						set_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+					}
+				}
+			}
+		}
+		add_prestige_or_monarch_power = { amount = 15 }
+		create_alliance = event_target:fee_belgian_revolution_overlord
+		join_all_defensive_wars_of = event_target:fee_belgian_revolution_overlord
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+				}
+				if = {
+					limit = {
+						war_with = ROOT
+					}
+					white_peace = ROOT
+				}
+				clr_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.13.OPT3
+
+		ai_chance = {
+			factor = 10
+		}
+
+		add_dip_power = -100
+		add_power_projection = {
+			type = fee_belgian_revolution_negative_powerprojection
+			amount = -20
+		}
+	}
+}
+
+# Belgium Seeks Independence (French Version)
+country_event = {
+	id = disaster_fee_belgian_revolution.14
+	title = disaster_fee_belgian_revolution.14.T
+	desc = disaster_fee_belgian_revolution.14.D
+	picture = DIPLOMACY_eventPicture
+
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = BUR
+			tag = event_target:fee_belgian_revolution_overlord
+		}
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.14.OPT1
+
+		ai_chance = { factor = 80 }
+
+		add_prestige = 15
+		add_mil_power = 100
+		join_all_offensive_wars_of = BUR
+		create_guarantee = BUR
+		add_country_modifier = {
+			name = fee_belgian_revolution_supporting_belgian_freedom
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.14.OPT2
+
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0.01
+				OR = {
+					is_rival = event_target:fee_belgian_revolution_overlord
+					is_enemy = event_target:fee_belgian_revolution_overlord
+				}
+			}
+		}
+
+		hidden_effect = {
+			event_target:fee_belgian_revolution_overlord = {
+				if = {
+					limit = {
+						any_war_enemy_country = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+						}
+					}
+					every_war_enemy_country = {
+						limit = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+							NOT = { war_with = ROOT }
+						}
+						set_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+					}
+				}
+			}
+		}
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 10
+		}
+		create_alliance = event_target:fee_belgian_revolution_overlord
+		join_all_defensive_wars_of = event_target:fee_belgian_revolution_overlord
+		add_country_modifier = {
+			name = fee_belgian_revolution_supporting_war_for_the_status_quo
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+				}
+				if = {
+					limit = {
+						war_with = ROOT
+					}
+					white_peace = ROOT
+				}
+				clr_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.14.OPT3
+
+		ai_chance = {
+			factor = 10
+		}
+
+		add_prestige = -25
+		add_power_projection = {
+			type = fee_belgian_revolution_negative_powerprojection
+			amount = -25
+		}
+	}
+}
+
+# Belgium Seeks Independence (Generic Version)
+country_event = {
+	id = disaster_fee_belgian_revolution.15
+	title = disaster_fee_belgian_revolution.15.T
+	desc = disaster_fee_belgian_revolution.15.D
+	picture = DIPLOMACY_eventPicture
+
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = BUR
+			tag = event_target:fee_belgian_revolution_overlord
+		}
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.15.OPT1
+
+		ai_chance = { factor = 30 }
+
+		add_mil_power = 100
+		join_all_offensive_wars_of = BUR
+		create_guarantee = BUR
+		add_country_modifier = {
+			name = fee_belgian_revolution_supporting_belgian_freedom_generic
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.15.OPT2
+
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0.01
+				OR = {
+					is_rival = event_target:fee_belgian_revolution_overlord
+					is_enemy = event_target:fee_belgian_revolution_overlord
+				}
+			}
+		}
+
+		hidden_effect = {
+			event_target:fee_belgian_revolution_overlord = {
+				if = {
+					limit = {
+						any_war_enemy_country = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+						}
+					}
+					every_war_enemy_country = {
+						limit = {
+							NOT = {
+								is_in_war = {
+									attacker_leader = BUR
+									defender_leader = PREV
+									participants = THIS
+								}
+							}
+							NOT = { war_with = ROOT }
+						}
+						set_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+					}
+				}
+			}
+		}
+		add_dip_power = 100
+		join_all_defensive_wars_of = event_target:fee_belgian_revolution_overlord
+		add_country_modifier = {
+			name = fee_belgian_revolution_supporting_status_quo
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+				}
+				if = {
+					limit = {
+						war_with = ROOT
+					}
+					white_peace = ROOT
+				}
+				clr_country_flag = fee_belgian_revolution_peace_out_with_@ROOT
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.15.OPT3
+
+		ai_chance = {
+			factor = 40
+		}
+
+		add_prestige = -25
+		add_power_projection = {
+			type = fee_belgian_revolution_negative_powerprojection
+			amount = -10
+		}
+	}
+}
+
+# A Suitable Ruler
+country_event = {
+	id = disaster_fee_belgian_revolution.16
+	title = disaster_fee_belgian_revolution.16.T
+	desc = disaster_fee_belgian_revolution.16.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = BUR
+		has_country_flag = fee_belgian_revolution_is_belgium
+		is_subject = no
+		is_at_war = no
+	}
+
+	mean_time_to_happen = {
+		months = 1
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.16.OPT1
+
+		define_ruler = {
+			name = "Leopold"
+			dynasty = "of Saxe-Coburg"
+			culture = lower_saxon
+			religion = protestant
+			age = 41
+			adm = 4
+			dip = 6
+			mil = 5
+		}
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+			}
+			add_ruler_personality = inspiring_leader_personality
+			add_ruler_personality = just_personality
+			add_ruler_personality = charismatic_negotiator_personality
+		}
+		if = {
+			limit = {
+				exists = GBR
+			}
+			create_marriage = GBR
+			reverse_add_opinion = {
+				who = GBR
+				modifier = fee_belgian_revolution_shared_dynasty
+			}
+		}
+		else_if = {
+			limit = {
+				exists = ENG
+			}
+			create_marriage = ENG
+			reverse_add_opinion = {
+				who = ENG
+				modifier = fee_belgian_revolution_shared_dynasty
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.16.OPT2
+
+
+		define_ruler = {
+			name = "Louis"
+			dynasty = "de Nemours"
+			culture = cosmopolitan_french
+			religion = catholic
+			age = 16
+			adm = 3
+			dip = 3
+			mil = 5
+		}
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+			}
+			define_ruler_to_general = {
+				fire = 4
+				shock = 4
+				manuever = 4
+				siege = 4
+				trait = siege_specialist_personality
+			}
+		}
+		else = {
+			define_ruler_to_general = {
+				fire = 4
+				shock = 4
+				manuever = 4
+				siege = 4
+			}
+		}
+		if = {
+			limit = {
+				exists = FRA
+			}
+			create_marriage = FRA
+			reverse_add_opinion = {
+				who = FRA
+				modifier = fee_belgian_revolution_shared_dynasty
+			}
+		}
+		if = {
+			limit = {
+				exists = GBR
+			}
+			reverse_add_opinion = {
+				who = GBR
+				modifier = fee_belgian_revolution_ignored_dynasty
+			}
+		}
+		else_if = {
+			limit = {
+				exists = ENG
+			}
+			reverse_add_opinion = {
+				who = ENG
+				modifier = fee_belgian_revolution_ignored_dynasty
+			}
+		}
+		add_dip_power = 100
+		add_ruler_modifier = {
+			name = fee_belgian_revolution_french_ruler_on_the_throne
+			duration = -1
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.16.OPT3
+
+		define_ruler = {
+			name = "Auguste"
+			dynasty = "de Beauharnais"
+			culture = cosmopolitan_french
+			religion = ROOT
+			age = 21
+			adm = 3
+			dip = 6
+			mil = 3
+		}
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+			}
+			add_ruler_personality = charismatic_negotiator_personality
+			add_ruler_personality = silver_tongue_personality
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.16.OPT4
+
+		define_ruler = {
+			name = "Charles"
+			dynasty = "von Habsburg"
+			culture = austrian
+			religion = catholic
+			age = 50
+			adm = 3
+			dip = 3
+			mil = 6
+		}
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+			}
+			add_ruler_personality = strict_personality
+		}
+		define_ruler_to_general = {
+			fire = 6
+			shock = 6
+			manuever = 0
+			siege = 0
+		}
+		if = {
+			limit = {
+				exists = HAB
+			}
+			create_marriage = HAB
+			reverse_add_opinion = {
+				who = HAB
+				modifier = fee_belgian_revolution_shared_dynasty
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.16.OPT5
+
+		define_ruler = {
+			name = "Willem"
+			dynasty = "van Oranje"
+			culture = dutch
+			religion = ROOT
+			age = 39
+			adm = 5
+			dip = 3
+			mil = 3
+		}
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+			}
+			add_ruler_personality = reformist_personality
+		}
+		if = {
+			limit = {
+				exists = NED
+			}
+			create_marriage = NED
+			reverse_add_opinion = {
+				who = NED
+				modifier = fee_belgian_revolution_shared_dynasty
+			}
+		}
+		add_ruler_modifier = {
+			name = fee_belgian_revolution_dutch_ruler_on_the_throne
+			duration = -1
+		}
+	}
+}
+
+# Officers Join the Belgian Cause
+country_event = {
+	id = disaster_fee_belgian_revolution.17
+	title = disaster_fee_belgian_revolution.17.T
+	desc = disaster_fee_belgian_revolution.17.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		exists = yes
+		is_at_war = yes
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.17.OPT1
+
+		add_prestige = -10
+		add_manpower = 24
+		create_general = {
+			name = "Charles Niellon"
+			tradition = 100
+		}
+		create_general = {
+			name = "Amedee de Failly"
+			tradition = 100
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.17.OPT2
+
+		add_prestige = 10
+		add_army_tradition = 20
+	}
+}
+
+# Treaty of London
+country_event = {
+	id = disaster_fee_belgian_revolution.18
+	title = disaster_fee_belgian_revolution.18.T
+	desc = disaster_fee_belgian_revolution.18.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = NED
+		has_country_flag = had_fee_belgian_revolution
+		had_country_flag = { flag = had_fee_belgian_revolution days = 3650 }
+		is_in_war = {
+			attacker_leader = BUR
+			defender_leader = ROOT
+			casus_belli = cb_independence_war
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.18.OPT1
+
+		BUR = {
+			country_event = { id = disaster_fee_belgian_revolution.19 tooltip = disaster_fee_belgian_revolution.19.tt }
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.18.OPT2
+
+		add_stability = -1
+		add_war_exhaustion = 5
+		add_country_modifier = {
+			name = fee_belgian_revolution_rejected_treaty_of_london
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+		every_country = {
+			limit = {
+				NOT = { tag = BUR }
+				NOT = { tag = ROOT }
+				is_in_war = {
+					attacker_leader = BUR
+					defender_leader = ROOT
+					defenders = THIS
+					casus_belli = cb_independence_war
+				}
+				NOT = { is_subject_of = ROOT }
+				OR = {
+					AND = {
+						OR = {
+							has_dlc = "Rights of Man"
+							has_dlc = "Emperor"
+						}
+						is_great_power = yes
+					}
+					AND = {
+						NOT = { has_dlc = "Rights of Man" }
+						NOT = { has_dlc = "Emperor" }
+						is_subject = no
+						total_development = 1000
+					}
+				}
+			}
+			white_peace = BUR
+		}
+	}
+}
+
+# Treaty of London (Burgundy)
+country_event = {
+	id = disaster_fee_belgian_revolution.19
+	title = disaster_fee_belgian_revolution.19.T
+	desc = disaster_fee_belgian_revolution.19.D
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	major_trigger = {
+		tag = event_target:fee_belgian_revolution_overlord
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = disaster_fee_belgian_revolution.19.OPT1
+
+		white_peace = FROM
+		if = {
+			limit = {
+				is_subject_of = FROM
+			}
+			FROM = {
+				ROOT = { grant_independence = yes }
+			}
+		}
+		if = {
+			limit = {
+				any_owned_province = {
+					NOT = { area = north_brabant_area }
+					NOT = { province_id = 94 }
+				}
+			}
+			north_brabant_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				remove_core = ROOT
+				add_core = FROM
+				cede_province = FROM
+			}
+			if = {
+				limit = {
+					NOT = { exists = LUX }
+					OR = {
+						owns = 94
+						FROM = { owns = 94 }
+					}
+				}
+				94 = {
+					add_core = LUX
+				}
+				if = {
+					limit = {
+						owns = 94
+					}
+					release = LUX
+				}
+				else = {
+					FROM = {
+						release = LUX
+					}
+				}
+				hidden_effect = {
+					LUX = {
+						change_government = monarchy
+						adopt_reform_progress = FROM
+						change_primary_culture = wallonian
+						change_religion = FROM
+					}
+				}
+				FROM = {
+					if = {
+						limit = {
+							valid_for_personal_unions_trigger = yes
+						}
+						create_union = LUX
+					}
+					else = {
+						vassalize = LUX
+					}
+				}
+			}
+		}
+		else = {
+			north_brabant_area = {
+				limit = {
+					is_capital = no
+					owned_by = ROOT
+				}
+				remove_core = ROOT
+				add_core = FROM
+				cede_province = FROM
+			}
+			if = {
+				limit = {
+					NOT = { exists = LUX }
+					OR = {
+						owns = 94
+						FROM = { owns = 94 }
+					}
+					94 = {
+						NOT = { is_capital_of = ROOT }
+					}
+				}
+				94 = {
+					add_core = LUX
+				}
+				if = {
+					limit = {
+						owns = 94
+					}
+					release = LUX
+				}
+				else = {
+					FROM = {
+						release = LUX
+					}
+				}
+				hidden_effect = {
+					LUX = {
+						change_government = monarchy
+						adopt_reform_progress = FROM
+						change_primary_culture = wallonian
+						change_religion = FROM
+					}
+				}
+				FROM = {
+					if = {
+						limit = {
+							valid_for_personal_unions_trigger = yes
+						}
+						create_union = LUX
+					}
+					else = {
+						vassalize = LUX
+					}
+				}
+			}
+		}
+		flanders_area = {
+			limit = {
+				owned_by = ROOT
+				is_core = FROM
+			}
+			remove_core = FROM
+		}
+		brabant_area = {
+			limit = {
+				owned_by = ROOT
+				is_core = FROM
+			}
+			remove_core = FROM
+		}
+		wallonia_area = {
+			limit = {
+				owned_by = ROOT
+				is_core = FROM
+			}
+			remove_core = FROM
+		}
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				OR = {
+					AND = {
+						OR = {
+							has_dlc = "Rights of Man"
+							has_dlc = "Emperor"
+						}
+						is_great_power = yes
+					}
+					AND = {
+						NOT = { has_dlc = "Rights of Man" }
+						NOT = { has_dlc = "Emperor" }
+						is_subject = no
+						total_development = 1000
+					}
+				}
+				OR = {
+					technology_group = western
+					technology_group = eastern
+				}
+			}
+			create_guarantee = ROOT
+		}
+		if = {
+			limit = {
+				FROM = { num_of_loans = 1 }
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			add_loan = {
+				duration = 60
+			}
+			custom_tooltip = disaster_fee_belgian_revolution.19.tt.treasury_reset
+			hidden_effect = {
+				add_treasury = 1
+				add_treasury = -1
+				while = {
+					limit = {
+						treasury = 100000
+					}
+					add_treasury = -100000
+				}
+				while = {
+					limit = {
+						treasury = 10000
+					}
+					add_treasury = -10000
+				}
+				while = {
+					limit = {
+						treasury = 1000
+					}
+					add_treasury = -1000
+				}
+				while = {
+					limit = {
+						treasury = 100
+					}
+					add_treasury = -100
+				}
+				while = {
+					limit = {
+						treasury = 10
+					}
+					add_treasury = -10
+				}
+				while = {
+					limit = {
+						treasury = 1
+					}
+					add_treasury = -1
+				}
+				add_treasury = 2000
+			}
+			FROM = {
+				add_years_of_income = 2
+			}
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.19.OPT2
+
+		add_stability = -1
+		add_war_exhaustion = 5
+		add_country_modifier = {
+			name = fee_belgian_revolution_rejected_treaty_of_london
+			duration = -1
+			desc = fee_belgian_revolution_modifier_duration_til_peace
+		}
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				NOT = { tag = FROM }
+				is_in_war = {
+					attacker_leader = ROOT
+					defender_leader = FROM
+					attackers = THIS
+					casus_belli = cb_independence_war
+				}
+				NOT = { is_subject_of = ROOT }
+				OR = {
+					AND = {
+						OR = {
+							has_dlc = "Rights of Man"
+							has_dlc = "Emperor"
+						}
+						is_great_power = yes
+					}
+					AND = {
+						NOT = { has_dlc = "Rights of Man" }
+						NOT = { has_dlc = "Emperor" }
+						is_subject = no
+						total_development = 1000
+					}
+				}
+			}
+			white_peace = FROM
+		}
+	}
+}
+
+# The Belgian Constitution
+country_event = {
+	id = disaster_fee_belgian_revolution.20
+	title = disaster_fee_belgian_revolution.20.T
+	desc = disaster_fee_belgian_revolution.20.D
+	picture = BIG_BOOK_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = BUR
+		is_expanded_mod_active = { mod = governments }
+		has_country_flag = fee_belgian_revolution_is_belgium
+		is_subject = no
+		is_at_war = no
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.20.OPT1
+
+		add_stability = -1
+		change_government_reform_progress = -250
+		add_government_reform = ge_neo_burgundian_state_reform
+		add_government_reform = ge_language_question_reform
+		set_country_flag = ge_belgian_constitution_reform_enabled
+		add_government_reform = ge_belgian_constitution_reform
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.20.OPT2
+
+		add_stability_or_adm_power = yes
+	}
+}
+
+# remove modifiers after peace
+country_event = {
+	id = disaster_fee_belgian_revolution.21
+	title = disaster_fee_belgian_revolution.21.T
+	desc = disaster_fee_belgian_revolution.21.D
+	picture = DIPLOMACY_eventPicture
+
+	hidden = yes
+
+	trigger = {
+		OR = {
+			has_country_modifier = fee_belgian_revolution_guaranteed_belgian_independence
+			has_country_modifier = fee_belgian_revolution_supporting_belgian_freedom
+			has_country_modifier = fee_belgian_revolution_supporting_war_for_the_status_quo
+			has_country_modifier = fee_belgian_revolution_supporting_belgian_freedom_generic
+			has_country_modifier = fee_belgian_revolution_supporting_status_quo
+			has_country_modifier = fee_belgian_revolution_rejected_treaty_of_london
+		}
+		OR = {
+			is_at_war = no
+			NOT = {
+				is_in_war = {
+					attacker_leader = BUR
+					defender_leader = event_target:fee_belgian_revolution_overlord
+					casus_belli = cb_independence_war
+					participants = ROOT
+				}
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		hidden_effect = {
+			remove_country_modifier = fee_belgian_revolution_guaranteed_belgian_independence
+			remove_country_modifier = fee_belgian_revolution_supporting_belgian_freedom
+			remove_country_modifier = fee_belgian_revolution_supporting_war_for_the_status_quo
+			remove_country_modifier = fee_belgian_revolution_supporting_belgian_freedom_generic
+			remove_country_modifier = fee_belgian_revolution_supporting_status_quo
+			remove_country_modifier = fee_belgian_revolution_rejected_treaty_of_london
+		}
+	}
+
+	option = {
+		name = disaster_fee_belgian_revolution.21.OPT1
+
+		ai_chance = { factor = 100 }
+	}
+}

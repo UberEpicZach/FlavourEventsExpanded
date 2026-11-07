@@ -1,0 +1,336 @@
+fee_belgian_revolution = {
+	potential = {
+		current_age = age_of_revolutions
+		NOT = { has_global_flag = fee_belgian_revolution_happened }
+		NOT = { has_country_flag = had_fee_belgian_revolution }
+		is_free_or_tributary_trigger = yes
+		NOT = { exists = BUR }
+		NOT = { exists = LOT }
+		NOT = { was_tag = BUR }
+		NOT = { has_reform = great_council_of_mechelen_reform }
+		NOT = { primary_culture = flemish }
+		NOT = { primary_culture = wallonian }
+		OR = {
+			NOT = { accepted_culture = flemish }
+			NOT = { accepted_culture = wallonian }
+		}
+		has_global_flag = first_revolution_center_spawned
+		num_of_owned_provinces_with = {
+			value = 6
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+		}
+		flanders_area = {
+			type = all
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					enlightenment = 100
+					OR = {
+						is_part_of_hre = no
+						AND = {
+							has_dlc = "Emperor"
+							NOT = { hre_reform_passed = emperor_perpetual_diet }
+						}
+					}
+				}
+			}
+		}
+		north_brabant_area = {
+			type = all
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					enlightenment = 100
+					OR = {
+						is_part_of_hre = no
+						AND = {
+							has_dlc = "Emperor"
+							NOT = { hre_reform_passed = emperor_perpetual_diet }
+						}
+					}
+				}
+			}
+		}
+		brabant_area = {
+			type = all
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					enlightenment = 100
+					OR = {
+						is_part_of_hre = no
+						AND = {
+							has_dlc = "Emperor"
+							NOT = { hre_reform_passed = emperor_perpetual_diet }
+						}
+					}
+				}
+			}
+		}
+		wallonia_area = {
+			type = all
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					enlightenment = 100
+					OR = {
+						is_part_of_hre = no
+						AND = {
+							has_dlc = "Emperor"
+							NOT = { hre_reform_passed = emperor_perpetual_diet }
+						}
+					}
+				}
+			}
+		}
+		any_province = {
+			is_center_of_revolution = yes
+		}
+	}
+	can_start = {
+		NOT = { full_idea_group = humanist_ideas }
+		num_of_owned_provinces_with = {
+			value = 1
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+			has_owner_religion = no
+		}
+		num_of_owned_provinces_with = {
+			value = 1
+			OR = {
+				area = flanders_area
+				area = north_brabant_area
+				area = brabant_area
+				area = wallonia_area
+			}
+			has_revolution_in_province = yes
+		}
+		any_owned_province = {
+			OR = {
+				culture = flemish
+				culture = wallonian
+			}
+			has_owner_accepted_culture = no
+		}
+	}
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			primary_culture = flemish
+			primary_culture = wallonian
+		}
+	}
+	progress = {
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 1
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_owner_religion = no
+			}
+		}
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_owner_religion = no
+			}
+		}
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 5
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_owner_religion = no
+			}
+		}
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 1
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_revolution_in_province = yes
+			}
+		}
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_revolution_in_province = yes
+			}
+		}
+		modifier = {
+			factor = 1
+			num_of_owned_provinces_with = {
+				value = 5
+				OR = {
+					area = flanders_area
+					area = north_brabant_area
+					area = brabant_area
+					area = wallonia_area
+				}
+				has_revolution_in_province = yes
+			}
+		}
+		modifier = {
+			factor = 4
+			NOT = { accepted_culture = flemish }
+		}
+		modifier = {
+			factor = 4
+			NOT = { accepted_culture = wallonian }
+		}
+		modifier = {
+			factor = 2
+			num_of_loans = 5
+		}
+		modifier = {
+			factor = 2
+			num_of_loans = 10
+		}
+		modifier = {
+			factor = 3
+			num_of_loans = 15
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = 2 }
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = 1 }
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = 0 }
+		}
+		modifier = {
+			factor = 3
+			NOT = { stability = -1 }
+		}
+		modifier = {
+			factor = 3
+			NOT = { stability = -2 }
+		}
+	}
+	can_end = {
+		OR = {
+			AND = {
+				exists = BUR
+				BUR = {
+					is_subject = no
+					is_at_war = no
+					custom_trigger_tooltip = {
+						tooltip = FEE_BELGIAN_REVOLUTION_IS_BELGIUM_TT
+						has_country_flag = fee_belgian_revolution_is_belgium
+					}
+				}
+			}
+			AND = {
+				is_at_war = no
+				OR = {
+					NOT = { exists = BUR }
+					BUR = {
+						custom_trigger_tooltip = {
+							tooltip = FEE_BELGIAN_REVOLUTION_IS_NOT_BELGIUM_TT
+							NOT = { has_country_flag = fee_belgian_revolution_is_belgium }
+						}
+					}
+				}
+				OR = {
+					AND = {
+						stability = 2
+						NOT = { num_of_rebel_armies = 1 }
+						NOT = { num_of_rebel_controlled_provinces = 1 }
+						custom_trigger_tooltip = {
+							tooltip = HAD_FEE_BELGIAN_REVOLUTION_FOR_20_YEARS_TT
+							has_country_flag = had_fee_belgian_revolution
+							had_country_flag = { flag = had_fee_belgian_revolution days = 7300 }
+						}
+					}
+					AND = {
+
+						custom_trigger_tooltip = {
+							tooltip = HAD_FEE_BELGIAN_REVOLUTION_FOR_10_YEARS_TT
+							has_country_flag = had_fee_belgian_revolution
+							had_country_flag = { flag = had_fee_belgian_revolution days = 3650 }
+						}
+						NOT = {
+							num_of_owned_provinces_with = {
+								value = 1
+								OR = {
+									area = flanders_area
+									area = north_brabant_area
+									area = brabant_area
+									area = wallonia_area
+								}
+								OR = {
+									culture = flemish
+									culture = wallonian
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	modifier = {
+		stability_cost_modifier = 0.5
+	}
+
+	on_start = disaster_fee_belgian_revolution.1
+	on_end = disaster_fee_belgian_revolution.2
+
+	on_monthly = {
+		events = {
+			disaster_fee_belgian_revolution.11
+			disaster_fee_belgian_revolution.18
+		}
+		random_events = {
+			1000 = 0
+			300 = disaster_fee_belgian_revolution.5
+			300 = disaster_fee_belgian_revolution.6
+			300 = disaster_fee_belgian_revolution.7
+			300 = disaster_fee_belgian_revolution.8
+			300 = disaster_fee_belgian_revolution.9
+			1000 = disaster_fee_belgian_revolution.10
+		}
+	}
+}

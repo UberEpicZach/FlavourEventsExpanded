@@ -56,3 +56,18 @@ fee_disaster_netherlands_cannibals = {
 	opinion = -75
 	yearly_decay = 1
 }
+
+fee_belgian_revolution_rightful_belgian_soil = {
+	opinion = -100
+	yearly_decay = 2
+}
+
+fee_belgian_revolution_shared_dynasty = {
+	opinion = 100
+	yearly_decay = 1
+}
+
+fee_belgian_revolution_ignored_dynasty = {
+	opinion = -200
+	yearly_decay = 2
+}
