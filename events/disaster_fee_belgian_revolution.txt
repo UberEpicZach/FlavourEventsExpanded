@@ -2327,6 +2327,13 @@ country_event = {
 		name = disaster_fee_belgian_revolution.20.OPT1
 
 		add_stability = -1
+		if = {
+			limit = {
+				NOT = { government = monarchy }
+				NOT = { government = republic }
+			}
+			change_government = monarchy
+		}
 		change_government_reform_progress = -250
 		add_government_reform = ge_neo_burgundian_state_reform
 		add_government_reform = ge_language_question_reform
