@@ -2101,21 +2101,10 @@ country_event = {
 		539 = {
 			if = {
 				limit = {
-					NOT = {
-						owner = { ai = yes }
-					}
-				}
-				cede_province = ROOT
-			}
-		}
-		564 = {
-			if = {
-				limit = {
 					owner = { ai = yes }
 				}
 				cede_province = ROOT
 			}
-			else = { add_core = ROOT }
 		}
 		564 = {
 			if = {

@@ -716,11 +716,14 @@ country_event = {
 			estate = estate_church
 			share = -2
 		}
-		every_neighbor_country = {
-			limit = { religion = catholic }
-			add_opinion = {
-				who = ROOT
-				modifier = fee_rel_raided_monasteries
+		custom_tooltip = FEE_Rel_Events.107.tt.1
+		hidden_effect = {
+			every_neighbor_country = {
+				limit = { religion = catholic }
+				add_opinion = {
+					who = ROOT
+					modifier = fee_rel_raided_monasteries
+				}
 			}
 		}
 	}
@@ -1134,7 +1137,7 @@ country_event = {
 	id = FEE_Rel_Events.113
 	title = FEE_Rel_Events.113.T
 	desc = FEE_Rel_Events.113.D
-	picture = a_center_of_religion
+	picture = RELIGION_eventPicture
 
 	trigger = {
 		had_global_flag = {
