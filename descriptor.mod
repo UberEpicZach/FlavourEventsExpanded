@@ -6,6 +6,6 @@ tags={
 	"Historical"
 }
 name="Flavour and Events Expanded"
-path="mod/FlavourEventsExpanded"
 supported_version="v1.37.*"
+path="mod/FlavourEventsExpanded"
 remote_file_id="2185445645"
