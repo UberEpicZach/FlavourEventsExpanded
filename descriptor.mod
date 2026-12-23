@@ -5,5 +5,7 @@ tags={
 	"Gameplay"
 	"Historical"
 }
-name="FEE Git"
+name="Flavour and Events Expanded"
+path="mod/FlavourEventsExpanded"
 supported_version="v1.37.*"
+remote_file_id="2185445645"

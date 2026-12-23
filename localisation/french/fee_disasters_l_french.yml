@@ -1,4 +1,8 @@
 ﻿l_french:
+# Countries:
+ FEE_BUR_BEL: "Belgium"
+ FEE_BUR_BEL_ADJ: "Belgian"
+
 # Disasters:
  fee_portuguese_succession_crisis: "Portuguese Succession Crisis"
  fee_decline_of_the_ottomans: "Decline of the Ottomans"
@@ -14,6 +18,7 @@
  fee_vijayaba_kollaya: "Vijayaba Kollaya"
  fee_decline_vijayanagar: "Decline of Vijayanagar"
  fee_decline_bahmanis: "Decline of the Bahmani Sultanate"
+ fee_belgian_revolution: "Belgian Revolution"
 
 # Events:
  # Portugal
@@ -727,7 +732,7 @@
   disaster_fee_decline_of_vijayanagar.3.OPT1: "No peace in our Empire..."
 
   disaster_fee_decline_of_vijayanagar.4.T: "Prolonged War"
-  disaster_fee_decline_of_vijayanagar.4.D: "A general has reached our court… “I bring you news from the battlefronts and the heart of our empire. Our once-mighty army, a symbol of our empire's strength and resilience, has been tested and weakened by the relentless onslaught of prolonged wars and internal rebellions." \n The King's eyes narrowed, his expression grave as he absorbed the general's report. The Vijayanagara Empire, once a formidable power in South India, faced formidable challenges. The Deccan Sultanates, with their combined forces, posed a constant threat, their incursions draining the empire's resources and manpower. \n"The prolonged conflicts," the general continued, his voice heavy with the weight of responsibility, "have taken a toll on our soldiers. Our ranks have thinned, our veterans weary, and our young recruits still green in the art of war.""
+  disaster_fee_decline_of_vijayanagar.4.D: "A general has reached our court… "I bring you news from the battlefronts and the heart of our empire. Our once-mighty army, a symbol of our empire's strength and resilience, has been tested and weakened by the relentless onslaught of prolonged wars and internal rebellions." \n The King's eyes narrowed, his expression grave as he absorbed the general's report. The Vijayanagara Empire, once a formidable power in South India, faced formidable challenges. The Deccan Sultanates, with their combined forces, posed a constant threat, their incursions draining the empire's resources and manpower. \n"The prolonged conflicts," the general continued, his voice heavy with the weight of responsibility, "have taken a toll on our soldiers. Our ranks have thinned, our veterans weary, and our young recruits still green in the art of war.""
   disaster_fee_decline_of_vijayanagar.4.OPT1: "A Weakened Military..."
 
   disaster_fee_decline_of_vijayanagar.5.T: "Betrayal by Nayakas"
@@ -839,6 +844,102 @@
   disaster_fee_decline_of_the_bahmani_sultanate.10.T: "Collapse of the Bahmani Sultanate"
   disaster_fee_decline_of_the_bahmani_sultanate.10.D: "The great Bahmani Sultanate that once loomed large over Central India has fallen. Like a majestic banyan tree, its strong core and massive branches held millions in its sway, providing shelter and security to all. Now, that has ended… The rot that ate away at the very core of the great tree has finally run its deadly course, and great was the falling of it. As the remnants of the Bahmani Sultanate crash to the ground, the only small comfort is that the death and bloodshed are finally slowing, if only because everyone involved is too exhausted to fight any more…"
   disaster_fee_decline_of_the_bahmani_sultanate.10.OPT1: "And so, another age passes, and a new one begins"
+
+ # Belgian Revolution
+  disaster_fee_belgian_revolution.1.T: "Belgian Revolution"
+  disaster_fee_belgian_revolution.1.D: "The lands known from ancient times as Gallia Belgica, or simply Belgica, have long been under rule by foreigners; from the Franks of old through the Burgundian State of the long-past 15th century to the French in their relentless quest for their "natural borders," and now to us. Through much of the Middle Ages, the towns of Flanders and Wallonia grew fabulously wealthy through early urbanization, their strategic location in fertile ground near the Rhine delta, and what seems an inborn knack for trade and production. Their overlords often benefited greatly from this wealth, but often to access it had to grant various concessions and privileges through the ages, and their wealth meant increasingly a separate identity from their French and German neighbors that was fiercely independent. As far back as the 13th century, the Flemish in particular mobilized townsfolk into militias that at times could beat the cream of European armies. This spirit still exists today, and recent provocations have set them on a path toward revolt yet again. This time, however, it is different. Inflamed by the principles of revolution and enlightenment, this is no mere revolt over privileges; the people of the southern Low Countries have declared that no more shall they put up with foreign overlordship, and that the time has come to throw off all yokes and take command of their destiny. Citing a litany of intolerances, despotic acts, and other injustices, from their point of view, the citizens of Flanders and Wallonia have united together, naming themselves the Belgians in their common fight for freedom."
+  disaster_fee_belgian_revolution.1.OPT1: "Crush them!"
+
+  disaster_fee_belgian_revolution.3.T: "End of the Revolution"
+  disaster_fee_belgian_revolution.3.D: "Despite our valiant men in the field and the tireless efforts of all involved, the Revolution of the people who call themselves "Belgians" has managed to rip our rightful land away from us. The sad reality is that, as hard as we fought, the revolutionaries fought harder. Perhaps some day we will have a chance at revenge, but for now we are forced to accept the reality on the ground."
+  disaster_fee_belgian_revolution.3.OPT1: "We will never forget this..."
+
+  disaster_fee_belgian_revolution.4.T: "Victory over the Belgian Revolution"
+  disaster_fee_belgian_revolution.4.D: "Despite the devastation and unrest that has wracked the southern Low Countries for years, the State is finally triumphant over the revolutionaries. While some concessions may have needed to be granted to resolve the conflict, as well as many lives lost on both sides, the end result is that our rule is now unquestioned in this region, and we can finally begin the slow and painful process of rebuilding. All but the most irrelevant pockets of separatist sentiment have dissipated, and the most they have accomplished is some increased autonomy."
+  disaster_fee_belgian_revolution.4.OPT1: "What even is a Belgium anyway?"
+
+  disaster_fee_belgian_revolution.5.T: "Resistance in [target_province.GetName]"
+  disaster_fee_belgian_revolution.5.D: "For centuries, the inhabitants of Flanders and Wallonia have resisted attempts by outsiders to curtail their long-held freedoms, established in the medieval era as they urbanized rapidly. In this new age, absolute authority and increased national consciousness often butted heads against long-standing rights and freedoms of local communities, and this conflict became especially fierce here. Taxes, absolutist rule, and erosion of city rights have all melded together to build to a boiling point in [target_province.GetName]."
+  disaster_fee_belgian_revolution.5.OPT1: "Send in the troops!"
+
+  disaster_fee_belgian_revolution.6.T: "Revolt in [target_province.GetName]"
+  disaster_fee_belgian_revolution.6.D: "As part of simmering tensions in the aggrieved provinces of Wallonia and Flanders, a group of separatists have gathered to protest their perceived inequality in [target_province.GetName], supporting the independence of the Belgians."
+  disaster_fee_belgian_revolution.6.OPT1: "Crush them!"
+  disaster_fee_belgian_revolution.6.OPT2: "Give local concessions."
+
+  disaster_fee_belgian_revolution.7.T: "Clerical Opposition"
+  disaster_fee_belgian_revolution.7.D: "Although many of the most ardent separatist voices are religiously lukewarm at best, substantial support for the revolutionary movement has also come from the clergy, who still maintain significant power in the southern Lowlands. Our government has long sought to curtail the clergy to reinforce central authority and absolutism, which has drawn stiff opposition. One stronghold of their influence lies in the University of Leuven, where students are taught more and more against the ruling authorities."
+  disaster_fee_belgian_revolution.7.OPT1: "Attempt to persuade them we mean no harm."
+  disaster_fee_belgian_revolution.7.OPT2: "They need to get with the program!"
+  disaster_fee_belgian_revolution.7.OPT3: "Root them out of their precious "university!""
+
+  disaster_fee_belgian_revolution.8.T: "Clergy Arms the Rebels!"
+  disaster_fee_belgian_revolution.8.D: "Incensed at our crackdown of their traditional rights and privileges, the clergy of the Southern Lowlands has been using their immense financial means to purchase arms and ammunition for rebel agitators! Students from the Leuven University have joined the usual separatist groups, inflamed doubtless by the agitators in professor's robes."
+  disaster_fee_belgian_revolution.8.OPT1: "How dare they?!"
+
+  disaster_fee_belgian_revolution.9.T: "Regionalist Tensions"
+  disaster_fee_belgian_revolution.9.D: "The dominance of [Root.Culture.GetName] in the government has long been a source of resentment, and the use of the [Root.Culture.GetName] language in education, rather than creating a generation of sympathetic locals to the central authority, has instead caused outrage at the erosion of their proud heritage. Combined with resentment towards unfair government policies towards their culture, centralized authority, taxes, and accusations of corruption and favoritism, the people of the southern Low Countries have gathered in cultural fraternities, literary clubs, and political societies. Whether through cultural works, nationalistic literature, or active political resistance to our government, these groups have caused increasingly loud voices to demand increased cultural representation and autonomy. It's up to us to decide how to respond to this. Conceding to their demands would pacify them but undermine our own authority. Denying their wishes could inflame the situation even more..."
+  disaster_fee_belgian_revolution.9.OPT1: "Concede to the locals."
+  disaster_fee_belgian_revolution.9.OPT2: "We shall double our re-education efforts!"
+
+  disaster_fee_belgian_revolution.10.T: "A Night at the Opera"
+  disaster_fee_belgian_revolution.10.D: "In what turned out to be a vain attempt to shore up sentimental support for the regime, a celebration was performed in Brussels in honor of [Root.Monarch.GetName]'s birthday. A three-day festival of fireworks, feasts, and parades would be held in honor of the sovereign, in a bid to increase popular opinion and head off rumblings of open revolt. Capping it all off would be a public performance at the Brussels Opera in honor of the ruler. The play, La Muette de Portici (The Mute Girl of Portici), portrayed the uprising of Neapolitan rebels against Spanish occupation. It had been banned due to seditious content, but the decision to allow it for this night would prove fateful. \n\nWhile rebels had already planned an uprising on the last day of the festivities, the climax of the play featured a duet "Sacred Love of the Fatherland," which energized and inspired the crowd of attendees to leave the play en masse and join the rebels. A makeshift flag was tied to a broomstick with shoelaces, and the rebels quickly overwhelmed the loyalist garrison."
+  disaster_fee_belgian_revolution.10.OPT1: "My kingdom for a play!"
+
+  disaster_fee_belgian_revolution.11.T: "Belgium Declares Independence!"
+  disaster_fee_belgian_revolution.11.D: "After years of fighting against inequalities and injustices on the part of the [Root.GovernmentName] of [Root.GetName], the Belgian separatists have at last grown enough support to cast off their foreign overlords completely and declare an independent Kingdom of Belgium. The loyalist garrisons in major cities, even after they had been boosted by recent reinforcements, were quickly overwhelmed by a mob of pro-independence rioters. While initially little more than a large-scale riot with a declaration on paper, the Belgians proved adept at organizing themselves into militia regiments, enjoying widespread support of the bourgeoisie, peasantry, and local intelligentsia alike, who quickly got to work putting together a new nation, even as its existence was far from assured."
+  disaster_fee_belgian_revolution.11.OPT1: "How dare they?!"
+  disaster_fee_belgian_revolution.11.OPT2: "To arms, for the people and nation of Belgium!"
+
+  disaster_fee_belgian_revolution.12.T: "Belgian Mobilization"
+  disaster_fee_belgian_revolution.12.D: "The oppression of our foreign masters has finally reached a breaking point among the Belgian people. Although at first little more than poorly armed rabble, uniforms were quickly put together, order was swiftly established, and organization was rapidly accomplished. Nobility, commoners, and bourgeoisie have put aside their differences and united as one. Walloons and Flemish, so different in cultures, history, and economic backgrounds, have united under the banner of the Belgae, knowing that only in unity can they defend their ancient rights and freedoms. Only in unity can their ideals of religious liberty, equality for all citizens, the rule of law, and freedom be won."
+  disaster_fee_belgian_revolution.12.OPT1: "L'union fait la force!"
+
+  disaster_fee_belgian_revolution.13.T: "Belgium Seeks Independence"
+  disaster_fee_belgian_revolution.13.D: "Ever since the end of the last great continental war, London has kept a close and watchful eye on its near abroad in Europe. While protected from wars by the great British fleet, it takes its role as a Great Power of Europe seriously as well, seeking constantly to maintain the balance of power in Europe. Of all the regions on the continent, perhaps none carries as much strategic significance to the British government as the Southern Low Countries. Not only is their immense wealth and economic potential a boon to any rival who would possess them, but their proximity to the Home Islands and natural ports makes them a prime location for any rival who would threaten Britain by sea, as demonstrated by the Spanish Armada. At the same time, Britain proclaims a Splendid Isolation from European affairs, as often as that proclamation proves unsustainable. \n\nNow, it seems that these lowlanders desire an independent state of their own and have appealed to the Great Powers for help, and so a dilemma faces Parliament and [Root.Monarch.GetTitle] alike; do we guarantee the Belgians' independence and support their fight, or do we protect the status quo in Europe? Alternatively, we could do nothing, and risk losing face as a Great Power, but at minimal risk. \n\n[From.Monarch.GetName] has called a conference of the Great European Powers in London to decide whether and how to intervene. What is the British position?"
+  disaster_fee_belgian_revolution.13.OPT1: "Support [From.GetName]!"
+  disaster_fee_belgian_revolution.13.OPT2: "Support the Status Quo."
+  disaster_fee_belgian_revolution.13.OPT3: "Maintain our Splendid Isolation."
+
+  disaster_fee_belgian_revolution.14.T: "Belgium Seeks Independence"
+  disaster_fee_belgian_revolution.14.D: "With the memory of the last great European war still haunting the nation, a great council has been called in London to decide whether the Belgians' plea for independence will be answered. Tired from war, the French public is unlikely to be supportive of yet another conflict. At the same time, however, a major Great Power war right on the border of France upsets the delicate status quo in Europe and almost necessitates an intervention. Perhaps there are territorial gains to be gained, too..."
+  disaster_fee_belgian_revolution.14.OPT1: "Support [From.GetName]!"
+  disaster_fee_belgian_revolution.14.OPT2: "Support the Status Quo!"
+  disaster_fee_belgian_revolution.14.OPT3: "Do nothing."
+
+  disaster_fee_belgian_revolution.15.T: "Belgium Seeks Independence"
+  disaster_fee_belgian_revolution.15.D: "It seems that our rivals, [fee_belgian_revolution_overlord.GetName], have landed themselves in a rather sticky situation. With their mismanagement of the Southern Lowlands finally catching up to them, the Belgians have sent an appeal for their freedom to the Great Powers of Europe. Accordingly, a conference has been called in London to discuss whether and how to intervene. This is an excellent opportunity to cut their overlords down to size, or perhaps this is a dangerous threat to the balance of power in Europe. What is our position?"
+  disaster_fee_belgian_revolution.15.OPT1: "Support [From.GetName]!"
+  disaster_fee_belgian_revolution.15.OPT2: "Support the Status Quo."
+  disaster_fee_belgian_revolution.15.OPT3: "Do nothing."
+
+  disaster_fee_belgian_revolution.16.T: "A Suitable Ruler"
+  disaster_fee_belgian_revolution.16.D: "The bold independence fighters who cast out the foreign garrisons were often led on an ad hoc basis, which in the early days of the Revolution was enough to secure victory. However, if we are ever to seek a place among the legitimate nations of Europe, we require a ruler to guide our nation into the future and engage with the Great Powers of Europe as a peer. \n\nThe National Congress, convened by Revolutionary leaders, has produced a list of candidates they consider suitable to govern this perennially turbulent, yet strong and prosperous nation. Any suitable King must be able to unite Belgium's disparate peoples and guide them through this rapidly changing age of industrialization as we sit at the forefront of European innovation and the center of European politics. A variety of candidates would be proposed. Some have put forward French candidates, which the Flemish delegations object to. Others put forth German candidates, which predictably the Walloon-speaking portion of the population feels somewhat less love for. Candidates range from the royal sons of France to minor German counts to returning the lands to Habsburg rule as they were for centuries, albeit as an independent nation. Which shall we pick?"
+  disaster_fee_belgian_revolution.16.OPT1: "Leopold of Saxe-Coburg must rule!"
+  disaster_fee_belgian_revolution.16.OPT2: "Louis de Nemours seems like a suitable candidate..."
+  disaster_fee_belgian_revolution.16.OPT3: "Offer the crown to Auguste, Duke of Leuchtenberg."
+  disaster_fee_belgian_revolution.16.OPT4: "The von Habsburg candidate is a perfect choice."
+  disaster_fee_belgian_revolution.16.OPT5: "The house van Oranje should rule!"
+
+  disaster_fee_belgian_revolution.17.T: "Officers Join the Belgian Cause"
+  disaster_fee_belgian_revolution.17.D: "Often, Belgians had served in the army of [fee_belgian_revolution_overlord.GetName], becoming skilled soldiers and officers in the ranks. With the call of their homeland in their ears, hearing the cries for help and for freedom, Belgians deserted their erstwhile army en masse, joining the Belgian cause and bringing valuable expertise to the previously disorganized ranks. Some may look down on us for hiring deserters, but they bring a lot to the table..."
+  disaster_fee_belgian_revolution.17.OPT1: "Let them join our armies!"
+  disaster_fee_belgian_revolution.17.OPT2: "We do not need them."
+
+  disaster_fee_belgian_revolution.18.T: "Treaty of London"
+  disaster_fee_belgian_revolution.18.D: "After years of brutal conflict with our erstwhile southern subjects, it has become increasingly clear that the so-called Belgian state has managed to resist us for long enough to create calls for peace throughout a concerned Europe. However, our military strength and economic clout have secured us an advantage at the negotiating table, one which could quickly erode should we suffer further reversals on the battlefield. \n\nThe Great Powers of Europe, having gathered in London once again after deciding to stab us in the back by recognizing Belgium, now intend to force a peace deal on the Dutch nation. However, despite their humiliating demands that we recognize total Belgian independence, they are willing to grant us monetary concessions and territorial concessions in our own rightful territory in exchange for peace. Without their support, it is unlikely that we will be able to continue this war for long, but can we stomach these outrageous demands?"
+  disaster_fee_belgian_revolution.18.OPT1: "We have no choice but to sign the treaty."
+  disaster_fee_belgian_revolution.18.OPT2: "Never! This is all rightful Dutch soil!"
+
+  disaster_fee_belgian_revolution.19.T: "Treaty of London"
+  disaster_fee_belgian_revolution.19.D: "After years of valiantly struggling for our independence, the Belgian people are beginning to wear down the forces of oppression, and have hope of total victory. However, the costs of the war are also adding up quickly, both in resources and human lives. Concerned at the increasing amounts of bloodshed and desperate to restore peace in Europe, the Great Powers of Europe have decided that it is they, not us or our would-be overlords, that will dictate the terms of the peace. \n\nThey have already forced the Dutch to accept this peace treaty, which forces us to make territorial concessions of land that should be freed in exchange for peace for the rest of Belgium. To add insult to injury, we are also forced to take on a large portion of the Dutch national debt as part of this peace. This is nothing less than a humiliation for the Belgians, being asked to sell their brothers in freedom back to the Dutch for the independence which is rightfully ours. Of course, it is highly doubtful whether we could continue this war without the backing of any of the Great Powers..."
+  disaster_fee_belgian_revolution.19.OPT1: "We have no choice but to sign..."
+  disaster_fee_belgian_revolution.19.OPT2: "We will not lay down our arms! All of Belgium must be freed!"
+
+  disaster_fee_belgian_revolution.20.T: "The Belgian Constitution"
+  disaster_fee_belgian_revolution.20.D: "Taking inspiration from recent breakthroughs in state-building, such as the US or French revolutionary constitutions, as well as ancient codes and laws from the Roman Republic through the medieval state of Burgundy, the various parties of Belgium undertook to write a constitution for the world's newest nation. \n\nThe result was nothing short of extraordinary: with protections for religious minorities, mechanisms for accepting all citizen cultures, various checks and balances against tyranny, a unique federal system, provisions for the efficient administration of justice, and measures against public corruption. Intellectuals all across Europe lauded it for its enlightened positions, its advanced government-building, equality before the law, access to education for all, fairness in journalism and education, and its commitment to the rule of law. \n\nAs one British observer wrote: \n"Wherever a strictly limited constitutional monarchy was the ideal – there stood Belgium as a shining example. Hers was the constitution that 'had everything' – the sovereignty of the people clearly recognised, a monarch and a dynasty owing their position to having taken an oath to honor the constitution, a bicameral legislature, both houses of which were completely elected by the people, an independent judiciary, a clergy paid by the state but independent of it, and a declaration of the rights of the citizen firmly based on the principles of 1776 and 1789, yet in a number of respects containing improvements upon these." \n\nHowever, it may risk upsetting the various local laws and customs that have been enforced in Belgian lands for over eight centuries. Shall we enact the Constitution, or stick with tradition?"
+  disaster_fee_belgian_revolution.20.OPT1: "Enact the New Constitution!"
+  disaster_fee_belgian_revolution.20.OPT2: "If it works, don't fix it!"
 
 # Modifiers:
  # Portugal
@@ -1008,6 +1109,18 @@
   fee_disaster_bah_mobilized_treasury: "Mobilized Treasury"
   desc_fee_disaster_bah_mobilized_treasury: ""
 
+ # Belgian Revolution
+  fee_belgian_revolution_province: "Belgian Revolution"
+  fee_belgian_revolt_standarized_language_enforced: "Standarized Language Enforced"
+  fee_belgian_revolt_belgian_independence_fighters: "Belgian Independence Fighters"
+  fee_belgian_revolution_guaranteed_belgian_independence: "Guaranteed Belgian Independence"
+  fee_belgian_revolution_supporting_belgian_freedom: "Supporting Belgian Freedom"
+  fee_belgian_revolution_supporting_belgian_freedom_generic: "Supporting Belgian Freedom"
+  fee_belgian_revolution_supporting_war_for_the_status_quo: "Supporting War for the Status Quo"
+  fee_belgian_revolution_supporting_status_quo: "Supporting the Status Quo"
+  fee_belgian_revolution_french_ruler_on_the_throne: "French Ruler on the Throne"
+  fee_belgian_revolution_dutch_ruler_on_the_throne: "Dutch Ruler on the Throne"
+  fee_belgian_revolution_rejected_treaty_of_london: "Rejection of the Treaty of London"
 
 # Opinion Modifiers:
  fee_portuguese_succession_crisis_acceptance: "Holy Father Accepted"
@@ -1025,10 +1138,14 @@
 
  fee_disaster_netherlands_cannibals: "Cannibals"
 
-# Flags
+ fee_belgian_revolution_rightful_belgian_soil: "Rightful Belgian Soil"
+ fee_belgian_revolution_shared_dynasty: "Adopted Dynasty"
+ fee_belgian_revolution_ignored_dynasty: "Rejected Dynasty"
+
+ # Flags
   had_fee_netherlands_rampjaar: "Rampjaar"
 
-# Rebels
+ # Rebels
   fee_ita_republican_rebels_title: "Giovine Italia"
   fee_ita_republican_rebels_name: "Giovine Italia"
   fee_ita_republican_rebels_desc: "The goal of these revolutionaries is to transform Italy into a unitary democratic republic, according to the principles of freedom, independence and unity, by dismissing the governments of the previous pre-unification states."
@@ -1051,6 +1168,7 @@
  EST_VAL_FEE_ZEMENE_MESAFINT_FULLFILLED_DEMANDS: "Demands for Rights Fulfilled: §Y$VAL$%§!"
  EST_VAL_FEE_BAH_OPPOSED_NOBLES: "Opposed Nobles: §Y$VAL$%§!"
  EST_VAL_FEE_BAH_DISLOYAL_BRAHMINS: "Disloyal Brahmins: §Y$VAL$%§!"
+ EST_VAL_FEE_BELGIAN_REVOLUTION_UNIVERSITY_LEVEL_REDUCED: "Antagonized Clergy: §Y$VAL$%§!"
 
 # Casus Bellis:
  cb_fee_partition_of_poland: "Partition of Poland"
@@ -1060,6 +1178,9 @@
  fee_partition_of_poland_war_goal: "Take Capital"
  fee_partition_of_poland_war_goal_desc: "The war goal is to conquer their capital."
  FEE_PARTITION_OF_POLAND_WAR_NAME: "$ORDER$ $FIRST$ War of $SECOND$ Partition"
+
+# Power Projection:
+ fee_belgian_revolution_negative_powerprojection: "Belgian Revolution"
 
 # Tooltips:
  PORTUGUESE_SUCCESSION_CRISIS_BREAK_ALLIANCE_WITH_POR_TT: "§Y[Root.GetName]§! breaks their alliance with §Y[From.GetName]§!."
@@ -1146,3 +1267,11 @@
  FEE_BAH_NO_UNREST_TT: "None of our provinces have any unrest"
  FEE_BAH_AUTONOMY_TT: "Two provinces that have §Yforeign cores§! will become autonomous."
  FEE_BAH_REVOLT_TT: "Two provinces that have §Yforeign cores§! will revolt."
+
+ FEE_BELGIAN_REVOLUTION_IS_BELGIUM_TT: "Is @BUR §YBelgium§!"
+ FEE_BELGIAN_REVOLUTION_IS_NOT_BELGIUM_TT: "Is NOT @BUR §YBelgium§!"
+ HAD_FEE_BELGIAN_REVOLUTION_FOR_20_YEARS_TT: "Had the '§YBelgian Revolution§!' disaster for at least §Y20 years§!"
+ HAD_FEE_BELGIAN_REVOLUTION_FOR_10_YEARS_TT: "Had the '§YBelgian Revolution§!' disaster for at least §Y10 years§!"
+ disaster_fee_belgian_revolution.19.tt: "@BUR §Y[BUR.GetName]§! will decide whether to give territory in exchange for peace..."
+ disaster_fee_belgian_revolution.19.tt.treasury_reset: "Our treasury is set to §Y2000§!¤."
+ fee_belgian_revolution_modifier_duration_til_peace: "until the §YBelgian War for Independence§! has ended"
